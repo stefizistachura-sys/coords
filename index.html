@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Coords</title>
+<style>
+  body {
+    margin: 0;
+    background: transparent;
+    font-family: inherit;
+  }
+  #coords {
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+</style>
+</head>
+
+<body>
+
+<span id="coords">50°50’55”N / 4°21’06”E</span>
+
+<script>
+  let lat = 50.84861;
+  let lon = 4.35167;
+
+  function toDMS(deg, isLat) {
+    const abs = Math.abs(deg);
+    const d = Math.floor(abs);
+    const mFloat = (abs - d) * 60;
+    const m = Math.floor(mFloat);
+    const s = Math.floor((mFloat - m) * 60);
+    const dir = isLat
+      ? deg >= 0 ? "N" : "S"
+      : deg >= 0 ? "E" : "W";
+    return `${d}°${m}’${s}”${dir}`;
+  }
+
+  function update() {
+    lat += (Math.random() - 0.5) * 0.00003;
+    lon += (Math.random() - 0.5) * 0.00003;
+    document.getElementById("coords").innerText =
+      `${toDMS(lat, true)} / ${toDMS(lon, false)}`;
+  }
+
+  setInterval(update, 2200);
+</script>
+
+</body>
+</html>
